@@ -1,0 +1,251 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account, credits, role, and Pro access metadata.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "photoURL": { "type": "string", "maxLength": 1000 },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "status": { "type": "string", "enum": ["active", "suspended"] },
+        "credits": { "type": "number" },
+        "unlimitedCredits": { "type": "boolean" },
+        "proAccess": { "type": "boolean" },
+        "proAccessType": { "type": "string", "enum": ["none", "subscription", "temporary", "lifetime", "owner"] },
+        "proExpiresAt": { "type": "string", "maxLength": 64 },
+        "activePlanId": { "type": "string", "maxLength": 64 },
+        "activePlanName": { "type": "string", "maxLength": 100 },
+        "theme": { "type": "string", "enum": ["dark", "light"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "status", "credits", "unlimitedCredits", "proAccess", "proAccessType", "activePlanId", "activePlanName", "theme", "createdAt", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "A user chat thread.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 200 },
+        "model": { "type": "string", "maxLength": 80 },
+        "mode": { "type": "string", "enum": ["general", "code", "writing", "search", "image"] },
+        "messageCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "title", "model", "mode", "messageCount", "createdAt", "updatedAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "An individual message inside a conversation.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "conversationId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "content": { "type": "string", "maxLength": 100000 },
+        "model": { "type": "string", "maxLength": 80 },
+        "attachmentName": { "type": "string", "maxLength": 255 },
+        "attachmentMimeType": { "type": "string", "maxLength": 120 },
+        "imageDataUrl": { "type": "string", "maxLength": 700000 },
+        "creditsUsed": { "type": "number" },
+        "sourcesJson": { "type": "string", "maxLength": 20000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "conversationId", "userId", "role", "content", "model", "creditsUsed", "createdAt"]
+    },
+    "Plan": {
+      "title": "Plan",
+      "description": "Subscription plan configuration.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 100 },
+        "durationDays": { "type": "number" },
+        "pricePkr": { "type": "number" },
+        "credits": { "type": "number" },
+        "description": { "type": "string", "maxLength": 300 },
+        "features": { "type": "string", "maxLength": 2000 },
+        "popular": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "durationDays", "pricePkr", "credits", "description", "features", "popular", "active", "sortOrder", "updatedAt"]
+    },
+    "Subscription": {
+      "title": "Subscription",
+      "description": "User subscription record activated after verified payment approval.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userEmail": { "type": "string", "maxLength": 254 },
+        "planId": { "type": "string", "maxLength": 64 },
+        "planName": { "type": "string", "maxLength": 100 },
+        "pricePkr": { "type": "number" },
+        "creditsGranted": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "expired", "cancelled"] },
+        "paymentRequestId": { "type": "string", "maxLength": 128 },
+        "startsAt": { "type": "string", "maxLength": 64 },
+        "expiresAt": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "userEmail", "planId", "planName", "pricePkr", "creditsGranted", "status", "startsAt", "expiresAt", "createdAt"]
+    },
+    "PaymentRequest": {
+      "title": "PaymentRequest",
+      "description": "EasyPaisa payment submission awaiting manual admin verification.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userEmail": { "type": "string", "maxLength": 254 },
+        "userName": { "type": "string", "maxLength": 120 },
+        "planId": { "type": "string", "maxLength": 64 },
+        "planName": { "type": "string", "maxLength": 100 },
+        "amountPkr": { "type": "number" },
+        "creditsToGrant": { "type": "number" },
+        "durationDays": { "type": "number" },
+        "transactionId": { "type": "string", "maxLength": 120 },
+        "senderNumber": { "type": "string", "maxLength": 40 },
+        "hasProof": { "type": "boolean" },
+        "proofFileName": { "type": "string", "maxLength": 200 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "adminNote": { "type": "string", "maxLength": 500 },
+        "reviewedBy": { "type": "string", "maxLength": 254 },
+        "reviewedAt": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "userEmail", "userName", "planId", "planName", "amountPkr", "creditsToGrant", "durationDays", "transactionId", "hasProof", "status", "createdAt", "updatedAt"]
+    },
+    "PaymentProof": {
+      "title": "PaymentProof",
+      "description": "Private compressed payment screenshot stored separately from request metadata.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "dataUrl": { "type": "string", "maxLength": 700000 },
+        "mimeType": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "dataUrl", "mimeType", "createdAt"]
+    },
+    "CreditTransaction": {
+      "title": "CreditTransaction",
+      "description": "Immutable ledger entry for credit additions and usage deductions.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userEmail": { "type": "string", "maxLength": 254 },
+        "type": { "type": "string", "enum": ["usage", "subscription", "admin_grant", "admin_deduct", "special_access", "starter"] },
+        "amount": { "type": "number" },
+        "balanceAfter": { "type": "number" },
+        "description": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "userEmail", "type", "amount", "balanceAfter", "description", "createdAt"]
+    },
+    "SpecialAccess": {
+      "title": "SpecialAccess",
+      "description": "Admin-granted free Pro access record (lifetime or temporary).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userEmail": { "type": "string", "maxLength": 254 },
+        "accessType": { "type": "string", "enum": ["lifetime", "temporary", "owner"] },
+        "unlimitedCredits": { "type": "boolean" },
+        "customCredits": { "type": "number" },
+        "expiresAt": { "type": "string", "maxLength": 64 },
+        "note": { "type": "string", "maxLength": 400 },
+        "active": { "type": "boolean" },
+        "grantedBy": { "type": "string", "maxLength": 254 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "userEmail", "accessType", "unlimitedCredits", "customCredits", "active", "grantedBy", "createdAt", "updatedAt"]
+    },
+    "UsageLog": {
+      "title": "UsageLog",
+      "description": "AI feature usage log entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userEmail": { "type": "string", "maxLength": 254 },
+        "feature": { "type": "string", "enum": ["chat", "code", "writing", "search", "image", "vision", "document", "transcribe", "tts"] },
+        "model": { "type": "string", "maxLength": 80 },
+        "creditsUsed": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "userEmail", "feature", "model", "creditsUsed", "createdAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "User notification for payment approvals, rejections, or special access grants.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 150 },
+        "message": { "type": "string", "maxLength": 600 },
+        "type": { "type": "string", "enum": ["info", "success", "warning", "error"] },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "title", "message", "type", "read", "createdAt", "updatedAt"]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Explicitly assigned administrator role marker.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 254 },
+        "grantedBy": { "type": "string", "maxLength": 254 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "grantedBy", "createdAt"]
+    },
+    "AppConfig": {
+      "title": "AppConfig",
+      "description": "Global application settings including model availability and credit costs.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "modelsJson": { "type": "string", "maxLength": 10000 },
+        "easyPaisaName": { "type": "string", "maxLength": 120 },
+        "easyPaisaNumber": { "type": "string", "maxLength": 40 },
+        "starterCredits": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "modelsJson", "easyPaisaName", "easyPaisaNumber", "starterCredits", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "Private user profiles and credit balances" },
+    "/conversations/{conversationId}": { "schema": { "$ref": "#/entities/Conversation" }, "description": "User chat conversations" },
+    "/conversations/{conversationId}/messages/{messageId}": { "schema": { "$ref": "#/entities/Message" }, "description": "Messages belonging to a conversation" },
+    "/plans/{planId}": { "schema": { "$ref": "#/entities/Plan" }, "description": "Public subscription plans configurable by admin" },
+    "/subscriptions/{subscriptionId}": { "schema": { "$ref": "#/entities/Subscription" }, "description": "User subscription records" },
+    "/payment_requests/{requestId}": { "schema": { "$ref": "#/entities/PaymentRequest" }, "description": "EasyPaisa payment verification queue" },
+    "/payment_proofs/{requestId}": { "schema": { "$ref": "#/entities/PaymentProof" }, "description": "Private uploaded payment screenshots" },
+    "/credit_transactions/{transactionId}": { "schema": { "$ref": "#/entities/CreditTransaction" }, "description": "Immutable credit ledger" },
+    "/special_access/{accessId}": { "schema": { "$ref": "#/entities/SpecialAccess" }, "description": "Admin-managed free Pro access grants" },
+    "/usage_logs/{logId}": { "schema": { "$ref": "#/entities/UsageLog" }, "description": "AI usage statistics logs" },
+    "/notifications/{notificationId}": { "schema": { "$ref": "#/entities/Notification" }, "description": "User status notifications" },
+    "/admins/{adminUid}": { "schema": { "$ref": "#/entities/AdminRole" }, "description": "Authorized admin UIDs" },
+    "/app_config/{configId}": { "schema": { "$ref": "#/entities/AppConfig" }, "description": "Public model availability and EasyPaisa settings" }
+  }
+}

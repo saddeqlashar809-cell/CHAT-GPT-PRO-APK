@@ -1,0 +1,6 @@
+{
+  "name": "ChatGPT Pro PK",
+  "description": "An independent AI workspace powered by Google Gemini with chat history, multimodal uploads, voice, subscriptions, EasyPaisa payment verification, credits, special free Pro access, and an admin console.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
